@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Telemeta
+Comment=Match and rename episodes for Plex
+Keywords=Plex;TMDB;TV;Episode;Season;Rename;
+Exec=telemeta %f
+Icon=io.github.nykouu.Telemeta
+Terminal=false
+Categories=AudioVideo;Video;
+MimeType=inode/directory;
+StartupNotify=true
