@@ -39,15 +39,22 @@ not settle which episode it is.
 
 A file is never replaced. If one file cannot be moved, those before it are moved back.
 
+## Installing
+
+[Releases](https://github.com/nykouu/telemeta/releases) have packages for Arch, Ubuntu 24.04+, Debian 13+, Fedora 43+
+and openSUSE Tumbleweed, a Flatpak, and an AppImage for everything else. [`packaging/README.md`](packaging/README.md)
+says how they are made and released.
+
 ## Building
 
-Needs Rust 1.92, and the development files of GTK 4.12 and libadwaita 1.5 or newer.
+Needs a C compiler, Rust 1.92, and the development files of GTK 4.12 and libadwaita 1.5 or newer.
 
     cargo run --release
     make install PREFIX=~/.local
 
 Telemeta begins by asking for a TMDB key, which is free with an account: <https://www.themoviedb.org/settings/api>.
-It is kept in `~/.config/telemeta/config.json`, which only you can read.
+It is kept in `~/.config/telemeta/config.json`, which only you can read. The Flatpak
+keeps it in `~/.var/app/io.github.nykouu.Telemeta/config/telemeta`.
 
 `crates/telemeta-core` holds everything but the interface, and can be used by other programs.
 

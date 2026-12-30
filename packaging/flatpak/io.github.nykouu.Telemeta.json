@@ -1,0 +1,56 @@
+{
+  "id": "io.github.nykouu.Telemeta",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "50",
+  "sdk": "org.gnome.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
+  "command": "telemeta",
+  "finish-args": [
+    "--share=network",
+    "--share=ipc",
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--device=dri",
+    "--filesystem=host",
+    "--filesystem=xdg-run/gvfs",
+    "--filesystem=xdg-run/gvfsd",
+    "--talk-name=org.gtk.vfs.*"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/telemeta/cargo",
+      "CARGO_NET_OFFLINE": "true"
+    }
+  },
+  "cleanup": [
+    "/share/metainfo/*.xml.gz"
+  ],
+  "modules": [
+    {
+      "name": "telemeta",
+      "buildsystem": "simple",
+      "build-commands": [
+        "make install PREFIX=/app CARGOFLAGS='--locked --offline'"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "../..",
+          "skip": [
+            "target",
+            "_to_delete",
+            ".flatpak-builder",
+            "build-dir",
+            "build-flatpak",
+            "out",
+            "dist"
+          ]
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

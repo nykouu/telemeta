@@ -44,6 +44,22 @@ fn main() -> glib::ExitCode {
     let _ = gettextrs::bind_textdomain_codeset(i18n::DOMAIN, "UTF-8");
     glib::set_application_name("Telemeta");
     let app = adw::Application::builder().application_id(APP_ID).flags(gio::ApplicationFlags::HANDLES_OPEN).build();
+    app.add_main_option(
+        "version",
+        glib::Char::from(0),
+        glib::OptionFlags::NONE,
+        glib::OptionArg::None,
+        &i18n::tr("Show the version and quit"),
+        None,
+    );
+    // Answered before anything else starts, so it works without a display.
+    app.connect_handle_local_options(|_, options| {
+        if options.contains("version") {
+            println!("Telemeta {}", env!("CARGO_PKG_VERSION"));
+            return std::ops::ControlFlow::Break(glib::ExitCode::SUCCESS);
+        }
+        std::ops::ControlFlow::Continue(())
+    });
     app.connect_startup(|app| {
         let display = gtk::gdk::Display::default().expect("GTK has a display after it starts");
         let css = gtk::CssProvider::new();

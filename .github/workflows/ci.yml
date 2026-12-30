@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: CI
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Ubuntu 24.04: the oldest supported base (GTK 4.14, libadwaita 1.5). Its
+    # image comes from whichever registry answers (packaging/ci/in-image.sh).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build, check and test on Ubuntu 24.04
+        run: |
+          packaging/ci/in-image.sh ubuntu:24.04 '
+            apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+            echo "== Install build dependencies"
+            packaging/deb/build.sh deps
+            echo "== Install Rust"
+            curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --component clippy,rustfmt
+            . "$HOME/.cargo/env"
+            echo "== Formatting"
+            cargo fmt --check
+            echo "== Clippy"
+            cargo clippy --locked --workspace --all-targets -- -D warnings
+            echo "== Tests"
+            cargo test --locked --workspace
+            echo "== The Flatpak list of crates matches Cargo.lock"
+            python3 packaging/flatpak/cargo-sources.py
+            git diff --exit-code packaging/flatpak/cargo-sources.json
+            echo "== Validate desktop entry and AppStream data"
+            desktop-file-validate data/io.github.nykouu.Telemeta.desktop
+            appstreamcli validate --no-net data/io.github.nykouu.Telemeta.metainfo.xml
+            packaging/check-version.sh "$(sed -n "s/^version = \"\(.*\)\"/\1/p" Cargo.toml | head -n1)"
+          '

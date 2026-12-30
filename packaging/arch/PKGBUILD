@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: nykouu <nykouu@users.noreply.github.com>
+pkgname=telemeta
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Match episode files to TMDB and rename them for Plex"
+arch=('x86_64' 'aarch64')
+url="https://github.com/nykouu/telemeta"
+license=('GPL-3.0-or-later')
+depends=('gtk4>=4.12' 'libadwaita>=1.5' 'hicolor-icon-theme')
+makedepends=('cargo' 'git' 'pkgconf')
+optdepends=('gvfs-smb: folders on Windows and Samba shares')
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    make CARGOFLAGS='--frozen'
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo test --frozen --workspace
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    make install DESTDIR="$pkgdir" PREFIX=/usr CARGOFLAGS='--frozen'
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

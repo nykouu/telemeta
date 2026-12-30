@@ -1,2 +1,6 @@
 /target
+/out
 /_to_delete
+__pycache__/
+/build-flatpak
+/.flatpak-builder

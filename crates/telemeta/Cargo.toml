@@ -11,3 +11,29 @@ adw = { package = "libadwaita", version = "0.9", features = ["v1_5"] }
 gtk = { package = "gtk4", version = "0.11", features = ["v4_12"] }
 gettext-rs = { version = "0.9.0", default-features = false, features = ["gettext-system"] }
 telemeta-core = { path = "../telemeta-core" }
+
+[package.metadata.deb]
+name = "telemeta"
+maintainer = "nykouu <nykouu@users.noreply.github.com>"
+copyright = "2026 nykouu"
+license-file = ["../../COPYING", "0"]
+extended-description = """\
+Telemeta finds out which episode each video file is, by titles, dates and \
+running times, and renames the files to the order of TMDB, which Plex expects. \
+It moves files between season folders along with their subtitles, never \
+replaces a file, and can undo every rename."""
+section = "video"
+priority = "optional"
+depends = "$auto, hicolor-icon-theme"
+recommends = "gvfs-backends"
+assets = [
+    ["target/release/telemeta", "usr/bin/", "755"],
+    ["../../data/io.github.nykouu.Telemeta.desktop", "usr/share/applications/", "644"],
+    ["../../data/io.github.nykouu.Telemeta.metainfo.xml", "usr/share/metainfo/", "644"],
+    ["data/icon.svg", "usr/share/icons/hicolor/scalable/apps/io.github.nykouu.Telemeta.svg", "644"],
+    ["../../data/icons/hicolor/64x64/apps/io.github.nykouu.Telemeta.png", "usr/share/icons/hicolor/64x64/apps/", "644"],
+    ["../../data/icons/hicolor/128x128/apps/io.github.nykouu.Telemeta.png", "usr/share/icons/hicolor/128x128/apps/", "644"],
+    ["../../data/icons/hicolor/256x256/apps/io.github.nykouu.Telemeta.png", "usr/share/icons/hicolor/256x256/apps/", "644"],
+    ["../../data/icons/hicolor/512x512/apps/io.github.nykouu.Telemeta.png", "usr/share/icons/hicolor/512x512/apps/", "644"],
+    ["../../README.md", "usr/share/doc/telemeta/", "644"],
+]

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 nykouu -->
+<component type="desktop-application">
+  <id>io.github.nykouu.Telemeta</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Telemeta</name>
+  <summary>Match and rename episodes for Plex</summary>
+  <developer id="io.github.nykouu">
+    <name>nykouu</name>
+  </developer>
+  <description>
+    <p>
+      Telemeta finds out which episode each video file is and renames the files
+      to the order of TMDB, which Plex expects. Open one show, a whole library
+      or a pile of downloads, also on a network share.
+    </p>
+    <ul>
+      <li>Matches by titles, dates and running times, not just the number in the name</li>
+      <li>Moves files between season folders, along with their subtitles</li>
+      <li>Marks matches that rest on too little, and leaves them until you confirm them</li>
+      <li>Names a show in one of TMDB's episode groups, such as its DVD order</li>
+      <li>Never replaces a file, and can undo every rename</li>
+    </ul>
+    <p>
+      It needs a free key from TMDB. This product uses the TMDB API but is not
+      endorsed or certified by TMDB.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.nykouu.Telemeta.desktop</launchable>
+  <url type="homepage">https://github.com/nykouu/telemeta</url>
+  <url type="bugtracker">https://github.com/nykouu/telemeta/issues</url>
+  <provides>
+    <binary>telemeta</binary>
+  </provides>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+  </categories>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-29">
+      <description>
+        <p>First release</p>
+      </description>
+    </release>
+  </releases>
+</component>
