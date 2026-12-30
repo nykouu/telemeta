@@ -161,7 +161,7 @@ impl<'a> Matcher<'a> {
         let season: Vec<_> = self.targets.iter().filter(|t| t.slot.season == slot.season).collect();
         let close = |t: &&&Target| close(minutes, t.e.minutes.map(f64::from));
         let here = season.iter().find(|t| t.slot == slot);
-        here.as_ref().is_some_and(&close) && season.iter().filter(close).count() * 3 <= season.len()
+        here.as_ref().is_some_and(close) && season.iter().filter(close).count() * 3 <= season.len()
     }
 
     pub fn run(&self, files: &[MediaFile]) -> Vec<Outcome> {
